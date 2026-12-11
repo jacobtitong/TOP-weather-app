@@ -6,11 +6,17 @@
     <title></title>
   </head>
   <body>
-    <form action="" novalidate>
-      <label for="location-input"
-        >Enter Location:<input type="text" name="location" id="location-input"
-      /></label>
-      <button type="button">Get Weather</button>
+    <div id="weather-details">
+      <p id="weather-condition">SUNNY</p>
+      <h1 id="address">LONDON, UK</h1>
+      <p id="temperature"><p id="temp-num">59</p><p id="temp-unit">F</p></p>
+    </div>
+    <form novalidate>
+      <label for="location-input">Enter Location:</label>
+      <div>
+        <input type="text" name="location" id="location-input" />
+        <button type="button">Get Weather</button>
+      </div>
     </form>
   </body>
 </html>
