@@ -1,7 +1,7 @@
 import "./reset.css";
 import "./styles.css";
 import { checkIfMissing, validateForm } from "./validation-manager.js";
-import { default as createDOM } from "./createDOM.js";
+import * as weather from "./weather-classes.js";
 
 const DOMForm = document.querySelector("form");
 const DOMLocationInput = DOMForm.querySelector("#location-input");
@@ -39,11 +39,27 @@ function getFormData(form) {
   return Object.fromEntries(new FormData(form));
 }
 
-function getIcon(iconID) {
-  const promise = import(`./weather-icons/${iconID}.svg`).then(
-    (module) => module.default,
-  );
-  return promise;
+function getWeather(fetchedIconID) {
+  switch (fetchedIconID) {
+    case "clear-day":
+      return new weather.ClearDay();
+    case "clear-night":
+      return new weather.ClearNight();
+    case "cloudy":
+      return new weather.Cloudy();
+    case "fog":
+      return new weather.Fog();
+    case "partly-cloudy-day":
+      return new weather.PartlyCloudyDay();
+    case "partly-cloudy-night":
+      return new weather.PartlyCloudyNight();
+    case "rain":
+      return new weather.Rain();
+    case "snow":
+      return new weather.Snow();
+    case "wind":
+      return new weather.Wind();
+  }
 }
 
 function displayData(dataObj) {
@@ -51,11 +67,12 @@ function displayData(dataObj) {
   DOMAddress.textContent = dataObj.address;
   DOMTempNum.textContent = dataObj.days[0].temp;
 
-  getIcon(dataObj.days[0].icon).then((SVGSource) => {
-    // DOMWeatherDetailsContainer.firstChild.remove() to remove previous icon
-    const DOMIcon = createDOM(SVGSource);
+  // removes SVG so that it can be replaced with a new one.
+  // DOMWeatherDetailsContainer.firstChild.remove();
+  const weather = getWeather(dataObj.days[0].icon);
+  weather.iconDOM.then((element) => {
     DOMWeatherDetailsContainer.insertBefore(
-      DOMIcon,
+      element,
       DOMWeatherDetailsContainer.firstChild,
     );
   });
