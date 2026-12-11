@@ -6,6 +6,32 @@ body {
   grid-template-rows: max-content 100%;
 }
 
+form {
+  padding: 15px 0;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+#control-form {
+  display: flex;
+
+  input {
+    border: none;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+  }
+
+  button {
+    border: none;
+    outline: none;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    background-color: rgb(190, 189, 189);
+  }
+}
+
 #weather-details {
   margin: 300px 0 0 50px;
   display: flex;
