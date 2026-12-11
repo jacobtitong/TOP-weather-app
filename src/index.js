@@ -9,6 +9,10 @@ const locationValidationObject = {
   errorMessage: "Enter a location!",
 };
 
+const DOMWeatherCondition = document.querySelector("#weather-condition");
+const DOMAddress = document.querySelector("#address");
+const DOMTempNum = document.querySelector("#temp-num");
+
 // Checks if missing for every new input
 DOMLocationInput.addEventListener("input", () =>
   checkIfMissing(locationValidationObject),
@@ -20,15 +24,21 @@ DOMForm.addEventListener("submit", (e) => {
     .then(() => {
       const formData = getFormData(DOMForm);
       fetch(
-        `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${formData.location}/2025-06-01?unitGroup=metric&include=days&elements=datetime,temp,conditions,icon&iconSet=icons1`,
+        `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${formData.location}/2025-06-01?unitGroup=us&include=days&elements=datetime,temp,conditions,icon&iconSet=icons1`,
       )
         .then((response) => response.json())
         .catch(console.log)
-        .then(console.log);
+        .then(displayData);
     })
     .catch(console.log);
 });
 
 function getFormData(form) {
   return Object.fromEntries(new FormData(form));
+}
+
+function displayData(dataObj) {
+  DOMWeatherCondition.textContent = dataObj.days[0].conditions;
+  DOMAddress.textContent = dataObj.address;
+  DOMTempNum.textContent = dataObj.days[0].temp;
 }
