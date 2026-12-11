@@ -16,5 +16,19 @@ DOMLocationInput.addEventListener("input", () =>
 
 DOMForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  validateForm(locationValidationObject).then(console.log).catch(console.log);
+  validateForm(locationValidationObject)
+    .then(() => {
+      const formData = getFormData(DOMForm);
+      fetch(
+        `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${formData.location}/2025-06-01?unitGroup=metric&include=days&elements=datetime,temp,conditions,icon&iconSet=icons1`,
+      )
+        .then((response) => response.json())
+        .catch(console.log)
+        .then(console.log);
+    })
+    .catch(console.log);
 });
+
+function getFormData(form) {
+  return Object.fromEntries(new FormData(form));
+}
