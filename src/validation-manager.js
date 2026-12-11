@@ -1,3 +1,13 @@
+function validateForm(input) {
+  return new Promise((resolve, reject) => {
+    const locationIsMissing = checkIfMissing(input);
+
+    if (locationIsMissing) reject(new Error("Location is Missing"));
+
+    resolve("Form Submitted");
+  });
+}
+
 function checkIfMissing({ DOMInput, errorMessage }) {
   console.log(DOMInput.value.length);
   if (!DOMInput.value.length) {
@@ -11,4 +21,4 @@ function checkIfMissing({ DOMInput, errorMessage }) {
   return false;
 }
 
-export { checkIfMissing };
+export { checkIfMissing, validateForm };
