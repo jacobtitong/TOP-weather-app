@@ -12,10 +12,9 @@ class Weather {
   }
 
   getIconDOM(iconID) {
-    const svgSourceCode = import(`./weather-icons/${iconID}.svg`).then(
-      (module) => module.default,
-    );
-    return createDOM(svgSourceCode);
+    return import(`./weather-icons/${iconID}.svg`)
+      .then((module) => module.default)
+      .then((svgSourceCode) => createDOM(svgSourceCode));
   }
 
   get iconID() {
