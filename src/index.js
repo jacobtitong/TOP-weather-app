@@ -1,6 +1,7 @@
 import "./reset.css";
 import "./styles.css";
 import { checkIfMissing, validateForm } from "./validation-manager.js";
+import { default as createDOM } from "./createDOM.js";
 
 const DOMForm = document.querySelector("form");
 const DOMLocationInput = DOMForm.querySelector("#location-input");
@@ -9,6 +10,7 @@ const locationValidationObject = {
   errorMessage: "Enter a location!",
 };
 
+const DOMWeatherDetailsContainer = document.querySelector("#weather-details");
 const DOMWeatherCondition = document.querySelector("#weather-condition");
 const DOMAddress = document.querySelector("#address");
 const DOMTempNum = document.querySelector("#temp-num");
@@ -37,8 +39,24 @@ function getFormData(form) {
   return Object.fromEntries(new FormData(form));
 }
 
+function getIcon(iconID) {
+  const promise = import(`./weather-icons/${iconID}.svg`).then(
+    (module) => module.default,
+  );
+  return promise;
+}
+
 function displayData(dataObj) {
   DOMWeatherCondition.textContent = dataObj.days[0].conditions;
   DOMAddress.textContent = dataObj.address;
   DOMTempNum.textContent = dataObj.days[0].temp;
+
+  getIcon(dataObj.days[0].icon).then((SVGSource) => {
+    // DOMWeatherDetailsContainer.firstChild.remove() to remove previous icon
+    const DOMIcon = createDOM(SVGSource);
+    DOMWeatherDetailsContainer.insertBefore(
+      DOMIcon,
+      DOMWeatherDetailsContainer.firstChild,
+    );
+  });
 }
