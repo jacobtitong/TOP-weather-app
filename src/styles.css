@@ -1,0 +1,32 @@
+body {
+  padding: 0 50px;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: max-content 100%;
+}
+
+#weather-details {
+  margin: 300px 0 0 50px;
+  display: flex;
+  height: max-content;
+  width: max-content;
+}
+
+#weather-details > div:has(> #weather-condition) {
+  border-right: solid 1px black;
+  padding-right: 15px;
+}
+
+#temperature {
+  display: flex;
+  gap: 5px;
+  padding-left: 15px;
+}
+
+#temp-num {
+  font-size: 3.5rem;
+}
+
+#temp-unit {
+  font-size: 1.25rem;
+}
