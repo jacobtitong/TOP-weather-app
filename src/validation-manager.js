@@ -1,15 +1,14 @@
 function validateForm(input) {
   return new Promise((resolve, reject) => {
-    const locationIsMissing = checkIfMissing(input);
+    const locationIsValid = !checkIfMissing(input);
 
-    if (locationIsMissing) reject(new Error("Location is Missing"));
+    if (locationIsValid) resolve("Form is valid");
 
-    resolve("Form Submitted");
+    reject(new Error("Form is not valid"));
   });
 }
 
 function checkIfMissing({ DOMInput, errorMessage }) {
-  console.log(DOMInput.value.length);
   if (!DOMInput.value.length) {
     DOMInput.setCustomValidity(errorMessage);
     DOMInput.reportValidity();
@@ -21,4 +20,21 @@ function checkIfMissing({ DOMInput, errorMessage }) {
   return false;
 }
 
-export { checkIfMissing, validateForm };
+// The reason for these two functions is so that the validation for a matched address/location is handled.
+function setLocationInputInvalid({ DOMInput, errorMessage }) {
+  DOMInput.setCustomValidity(errorMessage);
+  DOMInput.reportValidity();
+  DOMInput.classList.add("invalid");
+}
+
+function setLocationInputValid(DOMInput) {
+  DOMInput.setCustomValidity("");
+  DOMInput.classList.remove("invalid");
+}
+
+export {
+  checkIfMissing,
+  validateForm,
+  setLocationInputInvalid,
+  setLocationInputValid,
+};

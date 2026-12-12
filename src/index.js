@@ -1,6 +1,11 @@
 import "./reset.css";
 import "./styles.css";
-import { checkIfMissing, validateForm } from "./validation-manager.js";
+import {
+  checkIfMissing,
+  validateForm,
+  setLocationInputInvalid,
+  setLocationInputValid,
+} from "./validation-manager.js";
 import * as weather from "./weather-classes.js";
 
 const DOMForm = document.querySelector("form");
@@ -22,6 +27,7 @@ DOMLocationInput.addEventListener("input", () =>
 
 DOMForm.addEventListener("submit", (e) => {
   e.preventDefault();
+  setLocationInputValid(locationValidationObject.DOMInput); // to refresh validity so that the previous validation doesn't affect this current process of validation. This doesn't affect validateForm(), because it will manually check the location input if it satisfies the condition for validity.
   validateForm(locationValidationObject)
     .then(() => {
       const formData = getFormData(DOMForm);
@@ -33,7 +39,12 @@ DOMForm.addEventListener("submit", (e) => {
           return response.json();
         })
         .then(displayData)
-        .catch(console.log);
+        .catch(() =>
+          setLocationInputInvalid({
+            DOMInput: locationValidationObject.DOMInput,
+            errorMessage: "Enter a valid location!",
+          }),
+        );
     })
     .catch(console.log);
 });
