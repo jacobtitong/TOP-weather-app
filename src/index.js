@@ -28,9 +28,12 @@ DOMForm.addEventListener("submit", (e) => {
       fetch(
         `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${formData.location}/2025-06-01?unitGroup=us&include=days&elements=datetime,temp,conditions,icon&iconSet=icons1`,
       )
-        .then((response) => response.json())
-        .catch(console.log)
-        .then(displayData);
+        .then((response) => {
+          if (!response.ok) throw new Error(response);
+          return response.json();
+        })
+        .then(displayData)
+        .catch(console.log);
     })
     .catch(console.log);
 });
