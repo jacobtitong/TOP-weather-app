@@ -7,6 +7,7 @@ import {
   setLocationInputValid,
 } from "./validation-manager.js";
 import * as weather from "./weather-classes.js";
+import { showLoadingScreen, quitLoadingScreen } from "./loading-screen.js";
 
 const DOMForm = document.querySelector("form");
 const DOMLocationInput = DOMForm.querySelector("#location-input");
@@ -27,6 +28,7 @@ DOMLocationInput.addEventListener("input", () =>
 
 DOMForm.addEventListener("submit", (e) => {
   e.preventDefault();
+  showLoadingScreen();
   setLocationInputValid(locationValidationObject.DOMInput); // to refresh validity so that the previous validation doesn't affect this current process of validation. This doesn't affect validateForm(), because it will manually check the location input if it satisfies the condition for validity.
   validateForm(locationValidationObject)
     .then(() => {
@@ -48,11 +50,13 @@ DOMForm.addEventListener("submit", (e) => {
     })
     .catch(console.log)
     .finally(() => {
+      // Refreshes inputs
       if (DOMLocationInput.classList.contains("initial")) {
         DOMLocationInput.value = "";
         DOMLocationInput.classList.remove("initial");
       }
-    }); // Refreshes inputs
+      setTimeout(quitLoadingScreen, 0); // set a time out so that the loading screen is visible.
+    });
 });
 
 (function initializePageLoad() {

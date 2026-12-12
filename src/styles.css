@@ -14,6 +14,21 @@ form {
   align-items: center;
 }
 
+dialog {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.452);
+  color: white;
+  font-size: 5rem;
+}
+
+dialog[open] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 #control-form {
   display: flex;
 
