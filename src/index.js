@@ -20,6 +20,7 @@ const DOMWeatherDetailsContainer = document.querySelector("#weather-details");
 const DOMWeatherCondition = document.querySelector("#weather-condition");
 const DOMAddress = document.querySelector("#address");
 const DOMTempNum = document.querySelector("#temp-num");
+const DOMTempUnit = document.querySelector("#temp-unit");
 
 // Checks if missing for every new input
 DOMLocationInput.addEventListener("input", () =>
@@ -33,14 +34,19 @@ DOMForm.addEventListener("submit", (e) => {
   validateForm(locationValidationObject)
     .then(() => {
       const formData = getFormData(DOMForm);
+      setUnitCode(formData);
+
       fetch(
-        `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${formData.location}/2025-06-01?unitGroup=us&include=days&elements=datetime,temp,conditions,icon&iconSet=icons1`,
+        `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${formData.location}/2025-06-01?unitGroup=${formData.unitGroup}&include=days&elements=datetime,temp,conditions,icon&iconSet=icons1`,
       )
         .then((response) => {
           if (!response.ok) throw new Error(response);
           return response.json();
         })
-        .then(displayData)
+        .then((dataObj) => {
+          dataObj.days[0].unit = formData.unit; // Sets unit to celsius or fahrenheit
+          displayData(dataObj);
+        })
         .catch(() =>
           setLocationInputInvalid({
             DOMInput: locationValidationObject.DOMInput,
@@ -94,6 +100,19 @@ function getWeather(fetchedIconID) {
   }
 }
 
+function setUnitCode(dataObj) {
+  switch (dataObj.unit) {
+    case "fahrenheit":
+      dataObj.unit = "F";
+      dataObj.unitGroup = "us";
+      break;
+    case "celsius":
+      dataObj.unit = "C";
+      dataObj.unitGroup = "metric";
+      break;
+  }
+}
+
 function changeBackground(weatherBackgroundColor) {
   document.querySelector("body").style.background =
     `linear-gradient(${weatherBackgroundColor[0]}, ${weatherBackgroundColor[1]})`;
@@ -103,6 +122,7 @@ function displayData(dataObj) {
   DOMWeatherCondition.textContent = dataObj.days[0].conditions;
   DOMAddress.textContent = dataObj.resolvedAddress;
   DOMTempNum.textContent = dataObj.days[0].temp;
+  DOMTempUnit.lastChild.textContent = dataObj.days[0].unit;
 
   // removes SVG so that it can be replaced with a new one.
   DOMWeatherDetailsContainer.firstChild.remove();

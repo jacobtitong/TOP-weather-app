@@ -7,6 +7,22 @@
   </head>
   <body>
     <form novalidate>
+      <fieldset>
+        <legend>Please select your preferred unit:</legend>
+        <div>
+          <input
+            type="radio"
+            id="fahrenheit"
+            name="unit"
+            value="fahrenheit"
+            checked
+          />
+          <label for="fahrenheit">Fahrenheit</label>
+
+          <input type="radio" id="celsius" name="unit" value="celsius" />
+          <label for="celsius">Celsius</label>
+        </div>
+      </fieldset>
       <label for="location-input">Enter Location:</label>
       <div id="control-form">
         <input type="text" name="location" id="location-input" />
