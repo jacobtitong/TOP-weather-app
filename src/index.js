@@ -72,7 +72,7 @@ function changeBackground(weatherBackgroundColor) {
 
 function displayData(dataObj) {
   DOMWeatherCondition.textContent = dataObj.days[0].conditions;
-  DOMAddress.textContent = dataObj.address;
+  DOMAddress.textContent = dataObj.resolvedAddress;
   DOMTempNum.textContent = dataObj.days[0].temp;
 
   // removes SVG so that it can be replaced with a new one.
