@@ -46,8 +46,22 @@ DOMForm.addEventListener("submit", (e) => {
           }),
         );
     })
-    .catch(console.log);
+    .catch(console.log)
+    .finally(() => {
+      if (DOMLocationInput.classList.contains("initial")) {
+        DOMLocationInput.value = "";
+        DOMLocationInput.classList.remove("initial");
+      }
+    }); // Refreshes inputs
 });
+
+(function initializePageLoad() {
+  DOMLocationInput.value = "Manila";
+  DOMLocationInput.classList.add("initial");
+
+  const submitEvent = new Event("submit");
+  DOMForm.dispatchEvent(submitEvent);
+})();
 
 function getFormData(form) {
   return Object.fromEntries(new FormData(form));
@@ -87,7 +101,7 @@ function displayData(dataObj) {
   DOMTempNum.textContent = dataObj.days[0].temp;
 
   // removes SVG so that it can be replaced with a new one.
-  // DOMWeatherDetailsContainer.firstChild.remove();
+  DOMWeatherDetailsContainer.firstChild.remove();
   const weather = getWeather(dataObj.days[0].icon);
   weather.iconDOM.then((element) => {
     DOMWeatherDetailsContainer.insertBefore(
