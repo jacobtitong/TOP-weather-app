@@ -62,6 +62,11 @@ function getWeather(fetchedIconID) {
   }
 }
 
+function changeBackground(weatherBackgroundColor) {
+  document.querySelector("body").style.background =
+    `linear-gradient(${weatherBackgroundColor[0]}, ${weatherBackgroundColor[1]})`;
+}
+
 function displayData(dataObj) {
   DOMWeatherCondition.textContent = dataObj.days[0].conditions;
   DOMAddress.textContent = dataObj.address;
@@ -75,5 +80,6 @@ function displayData(dataObj) {
       element,
       DOMWeatherDetailsContainer.firstChild,
     );
+    changeBackground(weather.gradientBackgroundColor);
   });
 }
