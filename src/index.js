@@ -161,7 +161,8 @@ async function displayData(dataObj) {
   DOMTempNum.textContent = dataObj.days[0].temp;
   DOMTempUnit.lastChild.textContent = dataObj.days[0].unit;
   // removes SVG so that it can be replaced with a new one.
-  DOMWeatherDetailsContainer.firstChild.remove();
+  const svg = DOMWeatherDetailsContainer.querySelector("svg");
+  if (svg) svg.remove();
   const weather = getWeather(dataObj.days[0].icon);
 
   /* PROMISE VERSION
