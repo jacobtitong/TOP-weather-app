@@ -1,3 +1,4 @@
+/* PROMISE VERSION
 function validateForm(input) {
   return new Promise((resolve, reject) => {
     const locationIsValid = !checkIfMissing(input);
@@ -6,6 +7,15 @@ function validateForm(input) {
 
     reject(new Error("Form is not valid"));
   });
+}
+*/
+
+function isFormValid(input) {
+  const locationIsValid = !checkIfMissing(input);
+
+  if (locationIsValid) return true;
+
+  return false;
 }
 
 function checkIfMissing({ DOMInput, errorMessage }) {
@@ -34,7 +44,8 @@ function setLocationInputValid(DOMInput) {
 
 export {
   checkIfMissing,
-  validateForm,
+  // validateForm,
+  isFormValid,
   setLocationInputInvalid,
   setLocationInputValid,
 };
