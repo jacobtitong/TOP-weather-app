@@ -28,7 +28,7 @@ DOMLocationInput.addEventListener("input", () =>
   checkIfMissing(locationValidationObject),
 );
 
-/*
+/* PROMISE VERSION
 DOMForm.addEventListener("submit", (e) => {
   e.preventDefault();
   showLoadingScreen();
@@ -155,15 +155,16 @@ function changeBackground(weatherBackgroundColor) {
     `linear-gradient(${weatherBackgroundColor[0]}, ${weatherBackgroundColor[1]})`;
 }
 
-function displayData(dataObj) {
+async function displayData(dataObj) {
   DOMWeatherCondition.textContent = dataObj.days[0].conditions;
   DOMAddress.textContent = dataObj.resolvedAddress;
   DOMTempNum.textContent = dataObj.days[0].temp;
   DOMTempUnit.lastChild.textContent = dataObj.days[0].unit;
-
   // removes SVG so that it can be replaced with a new one.
   DOMWeatherDetailsContainer.firstChild.remove();
   const weather = getWeather(dataObj.days[0].icon);
+
+  /* PROMISE VERSION
   weather.iconDOM.then((element) => {
     DOMWeatherDetailsContainer.insertBefore(
       element,
@@ -171,4 +172,12 @@ function displayData(dataObj) {
     );
     changeBackground(weather.gradientBackgroundColor);
   });
+  */
+
+  const iconDOM = await weather.iconDOM;
+  DOMWeatherDetailsContainer.insertBefore(
+    iconDOM,
+    DOMWeatherDetailsContainer.firstChild,
+  );
+  changeBackground(weather.gradientBackgroundColor);
 }
